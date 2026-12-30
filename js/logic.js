@@ -93,11 +93,11 @@ export function toICS(reminders, today, stamp = new Date()) {
     const start = r.repeat === 'once' ? r.date : today;
     if (!isDate(start)) return [];
     const t = `${start.replace(/-/g, '')}T${r.time.replace(':', '')}00`;
-    return ['BEGIN:VEVENT', `UID:${r.id}@pipling.app`, `DTSTAMP:${dt}`, `DTSTART:${t}`, 'DURATION:PT10M', `SUMMARY:${icsText(r.label)}`,
+    return ['BEGIN:VEVENT', `UID:${r.id}@natcan`, `DTSTAMP:${dt}`, `DTSTART:${t}`, 'DURATION:PT10M', `SUMMARY:${icsText(r.label)}`,
       ...(r.repeat === 'once' ? [] : [`RRULE:FREQ=${r.repeat === 'weekly' ? 'WEEKLY' : 'DAILY'}`]),
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(r.label)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'];
   });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pipling//EN', ...ev, 'END:VCALENDAR', ''].join('\r\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Natcan//EN', ...ev, 'END:VCALENDAR', ''].join('\r\n');
 }
 /** Is this reminder due (its time has passed) today and not ticked off? */
 export function isDue(r, today, hhmm) {

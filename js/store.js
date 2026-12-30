@@ -1,5 +1,5 @@
 import { isDate, clamp, isoLocal } from './logic.js';
-const KEY = 'pipling.v1';
+const KEY = 'natcan.v1';
 export const GOALS = ['cycle', 'conceive', 'pregnancy'];
 const str = (v, max = 200) => typeof v === 'string' ? v.slice(0, max) : '';
 const num = (v, a, b, d) => Number.isFinite(v) ? clamp(v, a, b) : d;

@@ -1,4 +1,4 @@
-// All wording here was written for Pipling. Measurements are rounded typical averages.
+// All wording here was written for Natcan. Measurements are rounded typical averages.
 // [size comparison, length cm, weight g, baby, body, tip]
 const W = [
  ['', 0, 0, 'Counting starts on the first day of your last period, so there is no pregnancy yet. Your body is clearing the way for a fresh cycle.', 'You are having a period, with whatever that usually brings for you.', 'Trying for a baby? 400 micrograms of folic acid a day is the usual advice, starting before conception.'],
