@@ -1,19 +1,9 @@
 import { clamp } from './logic.js';
-/** Rendered picture for a week (img/week01.webp to week42.webp, square, clear background), centred on 0,0 and 200 units wide. */
-const baby = week => `<image href="img/week${String(clamp(week, 1, 42)).padStart(2, '0')}.webp" x="-100" y="-100" width="200" height="200"/>`;
-/** Small original drawings for topics, centred on 0,0 and about 120 units wide. */
-const SPOT = {
-  cycle: Array.from({ length: 12 }, (_, i) => `<circle cx="${(44 * Math.sin(i * Math.PI / 6)).toFixed(1)}" cy="${(-44 * Math.cos(i * Math.PI / 6)).toFixed(1)}" r="${i < 3 ? 10 : 8}" fill="${i < 3 ? '#B82C58' : i > 4 && i < 8 ? '#A585DA' : '#F7B9C7'}"/>`).join('') + '<path d="M0 -20C12 -5 17 2 17 11A17 17 0 0 1 -17 11C-17 2 -12 -5 0 -20Z" fill="#E8698B"/>',
-  flower: '<path d="M0 10Q-6 40 0 62" stroke="#8A63CC" stroke-width="6" fill="none" stroke-linecap="round"/>' + [0, 60, 120, 180, 240, 300].map(a => `<ellipse cy="-27" rx="15" ry="24" transform="translate(0 -8) rotate(${a})" fill="${a % 120 ? '#F59DB2' : '#E8698B'}"/>`).join('') + '<circle cy="-8" r="13" fill="#FFF3F0"/>',
-  drop: '<path d="M0 -56C30 -20 44 0 44 20A44 44 0 0 1 -44 20C-44 0 -30 -20 0 -56Z" fill="#E8698B"/><path d="M-24 22A24 24 0 0 0 -4 44" stroke="#FFF3F0" stroke-width="7" fill="none" stroke-linecap="round"/>',
-  moon: '<path d="M16 -54A56 56 0 1 0 50 26 46 46 0 0 1 16 -54Z" fill="#A585DA"/><circle cx="34" cy="-26" r="6" fill="#E8698B"/><circle cx="52" cy="-4" r="4" fill="#F59DB2"/>',
-  bowl: '<circle cx="-22" cy="-16" r="22" fill="#E8698B"/><circle cx="20" cy="-18" r="20" fill="#A585DA"/><circle cx="0" cy="-30" r="17" fill="#F8B7A6"/><path d="M-56 -8H56A56 52 0 0 1 -56 -8Z" fill="#33202C"/>',
-  mat: '<rect x="-56" y="6" width="96" height="34" rx="10" fill="#A585DA"/><circle cx="40" cy="23" r="24" fill="#8A63CC"/><circle cx="40" cy="23" r="12" fill="#E9E0F6"/><rect x="-46" y="-42" width="26" height="46" rx="9" fill="#E8698B"/><rect x="-40" y="-52" width="14" height="12" rx="3" fill="#33202C"/>',
-  heart: '<path d="M0 48C-70 4 -50 -46 -20 -42 -8 -40 0 -26 0 -22 0 -26 8 -40 20 -42 50 -46 70 4 0 48Z" fill="#E8698B"/><path d="M-32 -16A16 16 0 0 1 -20 -28" stroke="#FFF3F0" stroke-width="7" fill="none" stroke-linecap="round"/>',
-  check: '<rect x="-40" y="-52" width="80" height="104" rx="14" fill="#fff"/>' + [-28, 0, 28].map((y, i) => `<circle cx="-20" cy="${y}" r="8" fill="${['#E8698B', '#A585DA', '#F8B7A6'][i]}"/><path d="M-4 ${y}h28" stroke="#33202C" stroke-width="6" stroke-linecap="round"/>`).join(''),
-};
-const figure = k => typeof k === 'string' ? SPOT[k] : baby(k);
-const size = k => typeof k === 'string' ? 1.1 : 1.35;
+/** Square rendered picture from img/, clear background, centred on 0,0 and 200 units wide. */
+const img = n => `<image href="img/${n}.webp" x="-100" y="-100" width="200" height="200"/>`;
+/** A number is a week of pregnancy (week01 to week42); a word is a topic picture such as "moon". */
+const figure = k => img(typeof k === 'string' ? k : 'week' + String(clamp(k, 1, 42)).padStart(2, '0'));
+const size = k => typeof k === 'string' ? 1 : 1.35;
 /** Soft layered backdrop with the figure resting in the middle. */
 export function scene(k, w, h, mid, max, id = 's') {
   const s = max / 200 * size(k), x = w / 2;
@@ -37,12 +27,12 @@ export function buildDial(pct) {
   const n = 12, on = Math.round(pct / 100 * n);
   return `<svg viewBox="0 0 240 240" class="slice" aria-hidden="true"><circle cx="120" cy="120" r="116" fill="#F59DB2"/><circle cx="120" cy="120" r="106" fill="#FFF3F0"/>${Array.from({ length: n }, (_, i) => wedge(120, 120, 16, 98, -Math.PI / 2 + i * Math.PI / 6 + .05, -Math.PI / 2 + (i + 1) * Math.PI / 6 - .05, i < on ? '#E8698B' : '#FAE3E4', 'stroke-linejoin="round"')).join('')}</svg>`;
 }
-export const logo = (s = 28) => `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 18C36 24 36 40 24 45 12 40 12 24 24 18Z" fill="#F59DB2"/><path d="M24 20V10" stroke="#B82C58" stroke-width="3" stroke-linecap="round"/><path d="M24 12C25 4 33 2 39 4 38 11 31 14 24 12Z" fill="#B82C58"/><path d="M24 13C22 7 16 5 10 7 12 13 18 15 24 13Z" fill="#A585DA"/></svg>`;
-const FACES = [['#F59DB2', '#FFF3F0'], ['#E8698B', '#FFE9DC'], ['#A585DA', '#F3ECFC'], ['#B82C58', '#FDDDD3'], ['#9DB7D5', '#FFFFFF'], ['#C9B26B', '#FFF3F0']];
+export const logo = (s = 28) => `<svg width="${s}" height="${s}" viewBox="-100 -100 200 200" aria-hidden="true">${img('logo')}</svg>`;
+const FACES = ['#F9DDE4', '#E9E0F6', '#FBD0DA', '#D9C9F0', '#FDDDD3', '#F3C6D6'];
 export const FACE_NAMES = ['Lemon', 'Apricot', 'Lime', 'Pear', 'Blueberry', 'Quince'];
-export const avatar = (i, s = 48) => { const [bg, f] = FACES[i]; return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${bg}"/><ellipse cx="24" cy="28" rx="${13 + i % 3}" ry="${14 - i % 2 * 2}" fill="${f}"/><path d="M24 15C25 8 31 7 35 9 33 14 29 16 24 15Z" fill="#33202C"/><circle cx="19" cy="27" r="1.8" fill="#33202C"/><circle cx="29" cy="27" r="1.8" fill="#33202C"/><path d="M20 32q4 4 8 0" fill="none" stroke="#33202C" stroke-width="1.8" stroke-linecap="round"/></svg>`; };
+export const avatar = (i, s = 48) => `<svg width="${s}" height="${s}" viewBox="-130 -130 260 260" aria-hidden="true"><circle r="130" fill="${FACES[i]}"/><g transform="scale(.94)">${img('face' + i)}</g></svg>`;
 export const picture = (k, h = 260) => `<svg viewBox="0 0 360 ${h}" class="art" aria-hidden="true"><defs><clipPath id="pc"><rect width="360" height="${h}" rx="28"/></clipPath></defs><g clip-path="url(#pc)">${scene(k, 360, h, h * .5, h * .68, 'p')}</g></svg>`;
-export const thumb = k => `<svg viewBox="0 0 120 90" class="thumb" aria-hidden="true">${typeof k === 'string' ? '<circle cx="60" cy="50" r="38" fill="#fff" opacity=".55"/>' : ''}<g transform="translate(60 ${typeof k === 'string' ? 50 : 45}) scale(${typeof k === 'string' ? .52 : .43})">${figure(k)}</g></svg>`;
+export const thumb = k => `<svg viewBox="0 0 120 90" class="thumb" aria-hidden="true">${typeof k === 'string' ? '<circle cx="60" cy="50" r="38" fill="#fff" opacity=".55"/>' : ''}<g transform="translate(60 ${typeof k === 'string' ? 50 : 45}) scale(${typeof k === 'string' ? .33 : .43})">${figure(k)}</g></svg>`;
 const I = {
   x: 'M6 6l12 12M18 6L6 18', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', cal: 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 10h16M8 3v4M16 3v4', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4ZM10 21h4',
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z', book: 'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14', note: 'M5 4h14v12l-5 5H5ZM14 21v-5h5M8 9h8M8 13h5', pair: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.3 3.3 0 0 1 0 6.3M18.500 14.500c2 .9 3.500 2.700 3.500 5.500',

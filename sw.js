@@ -1,6 +1,6 @@
 // Saves the whole app on the phone so it opens without internet. Bump V on each release.
-const V = 'pipling-3';
-const FILES = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'js/app.js', 'js/art.js', 'js/data.js', 'js/logic.js', 'js/store.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', ...Array.from({ length: 42 }, (_, i) => `img/week${String(i + 1).padStart(2, '0')}.webp`)];
+const V = 'pipling-4';
+const FILES = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'js/app.js', 'js/art.js', 'js/data.js', 'js/logic.js', 'js/store.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', ...Array.from({ length: 42 }, (_, i) => `img/week${String(i + 1).padStart(2, '0')}.webp`), ...['cycle', 'flower', 'drop', 'moon', 'bowl', 'mat', 'heart', 'check', 'logo', 'face0', 'face1', 'face2', 'face3', 'face4', 'face5'].map(n => `img/${n}.webp`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pipling-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
